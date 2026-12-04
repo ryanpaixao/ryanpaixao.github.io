@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <nav class="main-nav bg-green-500">
+  <nav class="main-nav w-full">
     <RouterLink class="main-nav-button" to="/">Home</RouterLink>
     <RouterLink class="main-nav-button" to="/projects">Projects</RouterLink>
     <RouterLink class="main-nav-button" to="/about">About</RouterLink>
@@ -10,11 +10,15 @@
 
 <style>
 .main-nav {
-  margin-left: 4px !important;
+  height: 32px;
+  background-color: var(--surface-dark);
 }
+
 .main-nav-button {
-  padding: 8px;
-  background-color: lime;
-  border: solid green 0.5px;
+  padding: 12px;
+  background-color: var(--surface-dark);
+  border: solid var(--cool-accent) 0.5px;
+  border-radius: 5%;
+  color: var(--cool-accent)
 }
 </style>
