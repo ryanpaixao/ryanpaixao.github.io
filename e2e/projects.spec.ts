@@ -37,7 +37,7 @@ test('every project links to a real repository', async ({ page }) => {
 test('loads a project detail page directly', async ({ page }) => {
   await page.goto('/projects/i-have-notions')
 
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText('I Have Notions')
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText('I Have Notions')
 })
 
 test('shows a not-found state for an unknown project', async ({ page }) => {
