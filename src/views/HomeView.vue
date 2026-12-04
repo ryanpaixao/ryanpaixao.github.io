@@ -24,11 +24,13 @@ import { projects } from '@/data/projects'
       <!-- Featured Projects Section -->
 
       <h2 class="text-xs font-medium text-(--text-muted) uppercase tracking-widest mb-6">Featured projects</h2>
-      <ul v-if="projects && projects.length">
-        <li class="mb-4" v-for="project of projects" :key="project.slug">
-          <ProjectCard v-if="project.featured" :projectInfo="project" />
-        </li>
-      </ul>
+      <div class="space-y-6 mb-12">
+        <ul v-if="projects && projects.length">
+          <li class="mb-4" v-for="project of projects" :key="project.slug">
+            <ProjectCard v-if="project.featured" :projectInfo="project" />
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
