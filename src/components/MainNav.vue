@@ -19,6 +19,10 @@
   background-color: var(--surface-dark);
   border: solid var(--cool-accent) 0.5px;
   border-radius: 5%;
-  color: var(--cool-accent)
+  color: var(--cool-accent);
+
+  &:hover {
+    background-color: var(--surface-dark-hover);
+  }
 }
 </style>

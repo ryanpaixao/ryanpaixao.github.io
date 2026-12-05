@@ -71,16 +71,12 @@ const linkedInUrl = 'https://www.linkedin.com/in/ryanpaixao/'
             Get in touch
           </dt>
           <dd class="text-base leading-relaxed flex flex-wrap gap-x-4 gap-y-2">
-            <AppLink
-              :to="`mailto:${email}`"
-              class="text-(--cool-accent) underline underline-offset-4 hover:text-(--warm-accent)"
-            >
+            <AppLink :to="`mailto:${email}`"
+              class="text-(--cool-accent) underline underline-offset-4 hover:text-(--warm-accent)">
               {{ email }}
             </AppLink>
-            <AppLink
-              :to="linkedInUrl"
-              class="text-(--cool-accent) underline underline-offset-4 hover:text-(--warm-accent)"
-            >
+            <AppLink :to="linkedInUrl"
+              class="text-(--cool-accent) underline underline-offset-4 hover:text-(--warm-accent)">
               LinkedIn
             </AppLink>
           </dd>
@@ -89,3 +85,14 @@ const linkedInUrl = 'https://www.linkedin.com/in/ryanpaixao/'
     </article>
   </div>
 </template>
+
+
+
+
+
+
+
+
+
+
+ddffffadfadsfadgr
