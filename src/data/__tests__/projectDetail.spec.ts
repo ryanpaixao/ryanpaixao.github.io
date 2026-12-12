@@ -147,4 +147,20 @@ describe('ProjectDetailPage', () => {
       expect(w.find('h1').text()).toBe(second.title)
     })
   })
+
+  describe('unkown project', () => {
+    it('shows a not-found message instead of crashing', async () => {
+      const w = await mountAt('nope')
+
+      expect(w.find('[data-test="not-found"]').exists()).toBe(true)
+      expect(w.find('h1').text()).toMatch(/not found/i)
+      expect(w.find('[data-test="problem"]').exists()).toBe(false)
+    })
+
+    it('offers a way back to the projects list', async () => {
+      const w = await mountAt('nope')
+
+      expect(w.find('[data-test="back-link"]').attributes('href')).toBe('/projects')
+    })
+  })
 })
