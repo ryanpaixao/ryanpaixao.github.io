@@ -6,8 +6,8 @@ import { projects } from '@/data/projects'
 import { routes } from '@/router'
 
 const first = projects[0]!
-// const second = projects[1]!
-// const last = projects[projects.length - 1]!
+const second = projects[1]!
+const last = projects[projects.length - 1]!
 
 let testRouter: Router
 
@@ -115,6 +115,36 @@ describe('ProjectDetailPage', () => {
       const w = await mountAt(first.slug)
       const items = w.findAll('[data-test="retrospective"] li').map((li) => li.text())
       expect(items).toEqual(first.retrospective)
+    })
+  })
+
+  describe('navigation', () => {
+    it('links to the next project', async () => {
+      const w = await mountAt(first.slug)
+      const next = w.find('[data-test="next-project"]')
+
+      expect(next.attributes('href')).toBe(`/projects/${second.slug}`)
+      expect(next.text()).toContain(second.title)
+    })
+
+    it('wraps from the last project back to the first', async () => {
+      const w = await mountAt(last.slug)
+
+      expect(w.find('[data-test="next-project"]').attributes('href')).toBe(
+        `/projects/${first.slug}`,
+      )
+    })
+
+    it('links back to all projects', async () => {
+      const w = await mountAt(first.slug)
+      expect(w.find('[data-test="back-link"]').attributes('href')).toBe('/projects')
+    })
+
+    it('updates when the slug prop changes (navigating between projects)', async () => {
+      const w = await mountAt(first.slug)
+      await w.setProps({ slug: second.slug })
+
+      expect(w.find('h1').text()).toBe(second.title)
     })
   })
 })
