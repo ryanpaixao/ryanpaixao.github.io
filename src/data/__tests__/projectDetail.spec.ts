@@ -70,4 +70,51 @@ describe('ProjectDetailPage', () => {
       }
     })
   })
+
+  describe('case-study sections', () => {
+    it('renders the four sections as h2s, in order', async () => {
+      const w = await mountAt(first.slug)
+      const headings = w.findAll('h2').map((h) => h.text())
+      expect(headings).toEqual(['Problem', 'Approach', 'Stack', "What I'd do differently"])
+    })
+
+    it('labels each section by its heading (accessible landmarks)', async () => {
+      const w = await mountAt(first.slug)
+
+      for (const section of w.findAll('section')) {
+        const labelledBy = section.attributes('aria-labelledby')
+
+        expect(labelledBy).toBeTruthy()
+        expect(w.find(`#${labelledBy}`).exists()).toBe(true)
+      }
+    })
+
+    it('renders the problem text', async () => {
+      const w = await mountAt(first.slug)
+      expect(w.find('[data-test="problem"]').text()).toContain(first.problem)
+    })
+
+    it('renders every approach point', async () => {
+      const w = await mountAt(first.slug)
+      const items = w.findAll('[data-test="approach"] li').map((li) => li.text())
+      expect(items).toEqual(first.approach)
+    })
+
+    it('renders every stack item, with its reason when given', async () => {
+      const w = await mountAt(first.slug)
+      const items = w.findAll('[data-test="stack"] li')
+      expect(items).toHaveLength(first.stack.length)
+
+      first.stack.forEach((s, i) => {
+        expect(items[i]!.text()).toContain(s.name)
+        expect(items[i]!.text()).toContain(s.why)
+      })
+    })
+
+    it('renders every retrospective point', async () => {
+      const w = await mountAt(first.slug)
+      const items = w.findAll('[data-test="retrospective"] li').map((li) => li.text())
+      expect(items).toEqual(first.retrospective)
+    })
+  })
 })
