@@ -1,16 +1,19 @@
 import { describe, it, expect } from 'vitest'
 import type { Project } from '@/types/project'
-import { collectTags, filterByTag, findBySlug, sortByDateDesc } from './projects'
+import { collectTags, filterByTag, findBySlug, sortByDateDesc } from './projectsHelpers'
 
 function makeProject(overrides: Partial<Project> & { slug: string }): Project {
   return {
     title: overrides.slug,
-    summary: '',
+    tagline: '',
+    image: { src: '', alt: '' },
     problem: '',
     approach: '',
     retrospective: '',
     tags: [],
+    stack: [],
     repoUrl: 'https://example.com',
+    liveUrl: null,
     date: '2025-10',
     featured: false,
     ...overrides,
