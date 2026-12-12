@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
-import { isExternalLink, shouldOpenNewTab } from '@/lib/components/appLink'
+import { isExternalLink, shouldOpenNewTab } from '@/lib/links'
 
 defineOptions({ inheritAttrs: false })
 
@@ -32,22 +32,12 @@ const opensNewTab = computed(
 </script>
 
 <template>
-  <a
-    v-if="isExternal"
-    v-bind="$attrs"
-    :href="to as string"
-    :target="opensNewTab ? '_blank' : undefined"
-    :rel="opensNewTab ? 'noopener noreferrer' : undefined"
-  >
+  <a v-if="isExternal" v-bind="$attrs" :href="to as string" :target="opensNewTab ? '_blank' : undefined"
+    :rel="opensNewTab ? 'noopener noreferrer' : undefined">
     <slot />
   </a>
   <RouterLink v-else v-bind="$props" custom v-slot="{ isActive, href, navigate }">
-    <a
-      v-bind="$attrs"
-      :href="href"
-      @click="navigate"
-      :class="isActive ? activeClass : inactiveClass"
-    >
+    <a v-bind="$attrs" :href="href" @click="navigate" :class="isActive ? activeClass : inactiveClass">
       <slot />
     </a>
   </RouterLink>
