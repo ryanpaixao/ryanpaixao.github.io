@@ -1,66 +1,96 @@
 import type { Project, ProjectTag } from '@/types/project'
-import { sortByDateDesc, collectTags } from '@/lib/projects'
+import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
 
 export const projects = [
   {
     slug: 'i-have-notions',
     title: 'I Have Notions',
-    summary:
+    tagline:
       'A Vue client for the Notion API that turns database pages into a browsable reading view.',
+    image: {
+      src: '/assets/images/defaultImg.png',
+      alt: 'Default image',
+    },
     problem: 'TODO: Fill me in later!!',
     approach: 'TODO: Fill me in later!!',
     retrospective: 'TODO: Fill me in later!!',
     tags: ['Vue', 'TypeScript', 'Notion API'],
+    stack: [{ name: 'Vue 3', why: '...' }],
     repoUrl: 'https://github.com/ryanpaixao/I-have-notions',
+    liveUrl: null,
     date: '2025-07',
     featured: true,
   },
   {
     slug: 'productivity-dashboard',
     title: 'Productivity Dashboard',
-    summary: 'A React dashboard for tracking daily work and mood, with visualization.',
+    tagline: 'A React dashboard for tracking daily work and mood, with visualization.',
+    image: {
+      src: '/assets/images/defaultImg.png',
+      alt: 'Default image',
+    },
     problem: 'TODO: Fill me in later!!',
     approach: 'TODO: Fill me in later!!',
     retrospective: 'TODO: Fill me in later!!',
     tags: ['React', 'Vite', 'TypeScript'],
+    stack: [{ name: 'React', why: '...' }],
     repoUrl: 'https://github.com/ryanpaixao/productivity-dashboard-frontend',
+    liveUrl: null,
     date: '2025-05',
     featured: false,
   },
   {
     slug: 'local-deepseek',
     title: 'Local DeepSeek',
-    summary: 'Running DeepSeek models locally, with a thin interface loop.',
+    tagline: 'Running DeepSeek models locally, with a thin interface loop.',
+    image: {
+      src: '/assets/images/defaultImg.png',
+      alt: 'Default image',
+    },
     problem: 'TODO: REPLACE ME',
     approach: 'TODO: REPLACE ME',
     retrospective: 'TODO: REPLACE ME',
     tags: ['Python', 'LLM', 'Local Inference'],
+    stack: [{ name: 'Python', why: '...' }],
     repoUrl: 'https://github.com/ryanpaixao/local_deepseek',
+    liveUrl: null,
     date: '2025-08',
     featured: true,
   },
   {
     slug: 'printify-integration',
     title: 'Printify Integration',
-    summary: 'Automating product listing for a print-on-demand storefront.',
+    tagline: 'Automating product listing for a print-on-demand storefront.',
+    image: {
+      src: '/assets/images/defaultImg.png',
+      alt: 'Default image',
+    },
     problem: 'TODO: Replace me',
     approach: 'TODO: REPLACE ME',
     retrospective: 'TODO: REPLACE ME',
     tags: ['Python', 'Printify API', 'Automation'],
+    stack: [{ name: 'Python', why: '...' }],
     repoUrl: 'https://github.com/ryanpaixao/printify-integration',
+    liveUrl: null,
     date: '2026-06',
     featured: true,
   },
   {
     slug: 'excel-lent-extruder',
     title: 'Excel-lent Extruder',
-    summary:
+    tagline:
       'Pulls structured data out of messy spreadsheets and normalises it for downstream use.',
+    image: {
+      src: '/assets/images/defaultImg.png',
+      alt: 'Default image',
+    },
     problem: 'TODO: REPLACE ME',
     approach: 'TODO: REPLACE ME',
     retrospective: 'TODO: REPLACE ME',
     tags: ['Python', 'Data Processing'],
+    stack: [{ name: 'Python', why: '...' }],
     repoUrl: 'https://github.com/ryanpaixao/excel-lent-extruder',
+    liveUrl: null,
     date: '2026-06',
     featured: false,
   },
