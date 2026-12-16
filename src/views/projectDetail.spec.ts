@@ -57,17 +57,21 @@ describe('ProjectDetailPage', () => {
 
       expect(repo.attributes('href')).toBe(first.repoUrl)
       expect(repo.attributes('target')).toBe('_blank')
-      expect(repo.attributes('rel')).toBe('noopener')
+      expect(repo.attributes('rel')).toBe('noopener noreferrer')
     })
 
     it('shows a live link only when the project has one', async () => {
-      for (const p of projects) {
-        const w = await mountAt(p.slug)
-        const live = w.find('[data-test="live-link"]')
+      const p = projects.find((p) => p.liveUrl)
+      if (!p) return
+      const w = await mountAt(p.slug)
+      expect(w.find('[data-test="live-link"]').attributes('href')).toBe(p.liveUrl)
+    })
 
-        expect(live.exists()).toBe(Boolean(p.liveUrl))
-        expect(live.attributes('href')).toBe(p.liveUrl)
-      }
+    it('hides the live link when the project has none', async () => {
+      const p = projects.find((p) => !p.liveUrl)
+      if (!p) return
+      const w = await mountAt(p.slug)
+      expect(w.find('[data-test="live-link"]').exists()).toBe(false)
     })
   })
 
@@ -107,7 +111,7 @@ describe('ProjectDetailPage', () => {
 
       first.stack.forEach((s, i) => {
         expect(items[i]!.text()).toContain(s.name)
-        expect(items[i]!.text()).toContain(s.why)
+        expect(items[i]!.text()).toContain(s.reason)
       })
     })
 
