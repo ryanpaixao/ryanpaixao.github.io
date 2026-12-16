@@ -26,7 +26,7 @@ export interface ProjectImg {
 
 export interface StackItem {
   name: string
-  why: string
+  reason: string
 }
 
 export interface Project {
@@ -35,8 +35,8 @@ export interface Project {
   tagline: string // 1 sentenace for the card view
   image: ProjectImg
   problem: string // Issues/struggles/annoyances
-  approach: string // interesting technical decisions
-  retrospective: string // What I would've done differently
+  approach: readonly string[] // interesting technical decisions
+  retrospective: readonly string[] // What I would've done differently
   tags: readonly ProjectTag[]
   stack: StackItem[]
   repoUrl: string
