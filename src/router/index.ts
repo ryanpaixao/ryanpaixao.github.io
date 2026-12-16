@@ -34,6 +34,7 @@ const router = createRouter({
       path: `/projects/:slug(${projectSlugPattern})`,
       name: 'project',
       component: ProjectDetailView,
+      props: true, // route.params.slug -> the `slug` prop
     },
     {
       path: '/projects/:pathMatch(.*)*',
