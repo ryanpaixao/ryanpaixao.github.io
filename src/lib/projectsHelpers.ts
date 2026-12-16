@@ -15,3 +15,9 @@ export function collectTags(items: readonly Project[]): ProjectTag[] {
 export function findBySlug(items: readonly Project[], slug: string): Project | undefined {
   return items.find((p) => p.slug === slug)
 }
+
+export function getNextProject(projects: readonly Project[], slug: string): Project | undefined {
+  const i = projects.findIndex((p) => p.slug === slug)
+  if (i === -1) return undefined
+  return projects[(i + 1) % projects.length]
+}
