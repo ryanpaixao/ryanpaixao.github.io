@@ -1,5 +1,6 @@
 import type { Project, ProjectTag } from '@/types/project'
 import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
+import defaultImg from '@/assets/images/defaultImg.png'
 
 export const projects = [
   {
@@ -8,7 +9,7 @@ export const projects = [
     tagline:
       'A Vue client for the Notion API that turns database pages into a browsable reading view.',
     image: {
-      src: '/assets/images/defaultImg.png',
+      src: defaultImg,
       alt: 'Default image',
     },
     problem: 'TODO: Fill me in later!!',
@@ -26,7 +27,7 @@ export const projects = [
     title: 'Productivity Dashboard',
     tagline: 'A React dashboard for tracking daily work and mood, with visualization.',
     image: {
-      src: '/assets/images/defaultImg.png',
+      src: defaultImg,
       alt: 'Default image',
     },
     problem: 'TODO: Fill me in later!!',
@@ -44,7 +45,7 @@ export const projects = [
     title: 'Local DeepSeek',
     tagline: 'Running DeepSeek models locally, with a thin interface loop.',
     image: {
-      src: '/assets/images/defaultImg.png',
+      src: defaultImg,
       alt: 'Default image',
     },
     problem: 'TODO: REPLACE ME',
@@ -62,7 +63,7 @@ export const projects = [
     title: 'Printify Integration',
     tagline: 'Automating product listing for a print-on-demand storefront.',
     image: {
-      src: '/assets/images/defaultImg.png',
+      src: defaultImg,
       alt: 'Default image',
     },
     problem: 'TODO: Replace me',
@@ -81,7 +82,7 @@ export const projects = [
     tagline:
       'Pulls structured data out of messy spreadsheets and normalises it for downstream use.',
     image: {
-      src: '/assets/images/defaultImg.png',
+      src: defaultImg,
       alt: 'Default image',
     },
     problem: 'TODO: REPLACE ME',
