@@ -3,6 +3,7 @@ import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
 // new URL() rather than an import so Node (Playwright) can load this module too
 const defaultImg = new URL('../assets/images/default-img.png', import.meta.url).href
 const playwrightReport = new URL('../assets/images/playwright-report.png', import.meta.url).href
+const typeList = new URL('../assets/images/type-list.png', import.meta.url).href
 
 export const projects = [
   {
@@ -11,16 +12,38 @@ export const projects = [
     tagline:
       'A Vue client for the Notion API that turns database pages into a browsable reading view.',
     image: {
-      src: defaultImg,
-      alt: 'Default image',
+      src: typeList,
+      alt: 'Screenshot of the Tipos list grouped by Enneagram type',
     },
-    problem: 'TODO: Fill me in later!!',
-    approach: ['TODO: Fill me in later!!'],
-    retrospective: ['TODO: Fill me in later!!'],
-    tags: ['Vue', 'TypeScript', 'Notion API'],
-    stack: [{ name: 'Vue 3', reason: '...' }],
+    problem:
+      "A therapist kept detailed notes on the Enneagram types, in Portuguese, in a Notion database and wanted to share them. Sharing the Notion pages directly would have meant giving people access to her account, and Notion isn't built for quick reading on a phone.",
+    approach: [
+      'Put a small Express server between the browser and Notion, so the integration key never reaches the client.',
+      "Reshaped Notion's deeply nested API responses on the server into flat JSON, so the Vue components only deal with titles and text.",
+      "Added an aggregate endpoint that fetches a page's properties and body in parallel and returns them in one response.",
+      "Built a mobile-first layout with Vuetify, with bottom navigation and expandable sections, and deployed the backend on Netlify's free plan, which handles the app's occasional traffic at no cost.",
+    ],
+    retrospective: [
+      'The hardest part was working out the shape of the data each Notion endpoint returns, because the documentation was missing or out of date in places. When I came back to the project, I saved trimmed API responses as fixtures and wrote unit tests for the formatting functions. The tests immediately caught a crash on untitled pages.',
+      'Only paragraph blocks are rendered. Headings, lists and toggles in a page are skipped, so supporting more block types is the main missing feature.',
+      'Property names and the E1-E9 types are hard-coded for one database. Moving them into configuration would let the app serve any Notion knowledge base.',
+    ],
+    tags: ['Vue', 'Express', 'Notion SDK', 'TypeScript'],
+    stack: [
+      {
+        name: 'Vue 3 + Vuetify',
+        reason:
+          'Ready-made mobile components (bottom nav, expansion panels, theming) let me focus on the data.',
+      },
+      {
+        name: 'Express',
+        reason:
+          'A thin proxy that keeps the Notion key server-side and shapes responses for the UI.',
+      },
+      { name: 'Notion SDK', reason: 'The official client handles auth and API versioning.' },
+    ],
     repoUrl: 'https://github.com/ryanpaixao/I-have-notions',
-    liveUrl: null,
+    liveUrl: 'https://i-have-notions.netlify.app',
     date: '2025-07',
     featured: true,
   },

@@ -7,20 +7,21 @@
  */
 
 export type ProjectTag =
+  | 'API-testing'
   | 'Automation'
   | 'Data Processing'
+  | 'Express'
   | 'LLM'
   | 'Local Inference'
-  | 'Notion API'
+  | 'Notion SDK'
+  | 'Playwright'
   | 'Printify API'
   | 'Python'
   | 'React'
+  | 'Test-Automation'
   | 'TypeScript'
   | 'Vite'
   | 'Vue'
-  | 'Playwright'
-  | 'API-testing'
-  | 'Test-Automation'
 
 export interface ProjectImg {
   src: string
