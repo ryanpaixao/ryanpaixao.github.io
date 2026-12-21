@@ -1,6 +1,7 @@
 import type { Project, ProjectTag } from '@/types/project'
 import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
-import defaultImg from '@/assets/images/defaultImg.png'
+// new URL() rather than an import so Node (Playwright) can load this module too
+const defaultImg = new URL('../assets/images/defaultImg.png', import.meta.url).href
 
 export const projects = [
   {
