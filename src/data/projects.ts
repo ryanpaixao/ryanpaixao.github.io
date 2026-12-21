@@ -75,7 +75,7 @@ export const projects = [
     repoUrl: 'https://github.com/ryanpaixao/printify-integration',
     liveUrl: null,
     date: '2026-06',
-    featured: true,
+    featured: false,
   },
   {
     slug: 'excel-lent-extruder',
@@ -95,6 +95,55 @@ export const projects = [
     liveUrl: null,
     date: '2026-06',
     featured: false,
+  },
+  {
+    slug: 'playwright-api-tests',
+    title: 'Playwright API tests',
+    tagline: 'API test suite for the Restful Booker API, built with Playwright and TypeScript.',
+    image: {
+      src: defaultImg,
+      alt: 'Default image',
+    },
+    problem:
+      "I'm moving from frontend development into QA and SDET roles. I had tested UIs before, but I wanted proof that I could test an API on its own: checking that responses are actually correct, not just that the server answered. Restful Booker is a public practice API built with deliberate quirks, which made it a realistic target.",
+    approach: [
+      "Used Playwright's request fixture to test the API directly, with no browser launched, so the suite stays fast and focused on HTTP behavior.",
+      'Covered the core booking flow: health check, listing bookings, creating a booking with response-shape validation, and authenticating to update one.',
+      'Kept tests readable by moving test data, API helpers and fixtures (auth token, setup and teardown) into a separate support/ folder.',
+      'Ran the suite in GitHub Actions on every push, with a status badge in the README.',
+    ],
+    retrospective: [
+      'A 200 status isn\'t proof of success: POST /auth returns 200 OK with "Bad credentials" on a failed login, so a status-only check would have passed. I now assert on the response body by default.',
+      'My first CI run took 28 minutes, mostly installing browsers the tests never used. Removing that step brought runs down to about 15 seconds, and I now check what a workflow installs before assuming tests are slow.',
+      "Next time I'd validate response shapes with a schema library like Zod instead of hand-written checks, so the expected shape lives in one place.",
+    ],
+    tags: ['Playwright', 'API-testing', 'TypeScript', 'Test-Automation'],
+    stack: [
+      {
+        name: 'Playwright',
+        reason:
+          "Its request fixture sends HTTP calls directly, with no browser, and it's the same tool QA teams use for UI tests, so one framework covers both.",
+      },
+      {
+        name: 'TypeScript',
+        reason:
+          'Typed test data and helpers catch mistakes in request payloads before the tests run.',
+      },
+      {
+        name: 'GitHub Actions',
+        reason:
+          'Runs the suite on every push. After removing an unneeded browser install, a run takes about 15 seconds.',
+      },
+      {
+        name: 'Restful Booker',
+        reason:
+          'A public practice API with deliberate quirks, so it tests whether assertions check the right things.',
+      },
+    ],
+    repoUrl: 'https://github.com/ryanpaixao/playwright-api-tests',
+    liveUrl: null,
+    date: '2026-12',
+    featured: true,
   },
 ] as const satisfies readonly Project[]
 

@@ -82,7 +82,7 @@ watchEffect(() => {
 
       <section aria-labelledby="retro-heading" class="mt-12">
         <h2 id="retro-heading" class="text-2xl font-semibold">What I'd do differently</h2>
-        <ul data-test="retrospective" class="mt-4 space-y-2">
+        <ul data-test="retrospective" class="mt-4 list-disc space-y-2 pl-5">
           <li v-for="point in project.retrospective" :key="point">
             {{ point }}
           </li>

@@ -18,6 +18,9 @@ export type ProjectTag =
   | 'TypeScript'
   | 'Vite'
   | 'Vue'
+  | 'Playwright'
+  | 'API-testing'
+  | 'Test-Automation'
 
 export interface ProjectImg {
   src: string
