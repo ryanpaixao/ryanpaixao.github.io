@@ -2,6 +2,7 @@ import type { Project, ProjectTag } from '@/types/project'
 import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
 // new URL() rather than an import so Node (Playwright) can load this module too
 const defaultImg = new URL('../assets/images/default-img.png', import.meta.url).href
+const playwrightReport = new URL('../assets/images/playwright-report.png', import.meta.url).href
 
 export const projects = [
   {
@@ -101,8 +102,8 @@ export const projects = [
     title: 'Playwright API tests',
     tagline: 'API test suite for the Restful Booker API, built with Playwright and TypeScript.',
     image: {
-      src: defaultImg,
-      alt: 'Default image',
+      src: playwrightReport,
+      alt: 'Playwright HTML report showing all Restful Booker API tests passing',
     },
     problem:
       "I'm moving from frontend development into QA and SDET roles. I had tested UIs before, but I wanted proof that I could test an API on its own: checking that responses are actually correct, not just that the server answered. Restful Booker is a public practice API built with deliberate quirks, which made it a realistic target.",
