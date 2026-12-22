@@ -7,7 +7,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { repoUrl, slug, summary, tags, title } = props.projectInfo
+const { repoUrl, slug, tagline, tags, title } = props.projectInfo
 </script>
 
 <template>
@@ -26,7 +26,7 @@ const { repoUrl, slug, summary, tags, title } = props.projectInfo
       <div class="w-2.5 h-2.5 bg-(--cool-accent) rounded-sm shrink-0 mt-1"></div>
     </div>
     <p class="text-sm text-(--text-muted) leading-relaxed">
-      {{ summary }}
+      {{ tagline }}
     </p>
     <AppLink class="view-repository-link" :to="repoUrl">View repository</AppLink>
   </article>

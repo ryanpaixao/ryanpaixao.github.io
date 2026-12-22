@@ -1,16 +1,25 @@
 import { describe, it, expect } from 'vitest'
 import type { Project } from '@/types/project'
-import { collectTags, filterByTag, findBySlug, sortByDateDesc } from './projects'
+import {
+  collectTags,
+  filterByTag,
+  findBySlug,
+  getNextProject,
+  sortByDateDesc,
+} from './projectsHelpers'
 
 function makeProject(overrides: Partial<Project> & { slug: string }): Project {
   return {
     title: overrides.slug,
-    summary: '',
+    tagline: '',
+    image: { src: '', alt: '' },
     problem: '',
-    approach: '',
-    retrospective: '',
+    approach: [],
+    retrospective: [],
     tags: [],
+    stack: [],
     repoUrl: 'https://example.com',
+    liveUrl: null,
     date: '2025-10',
     featured: false,
     ...overrides,
@@ -96,5 +105,19 @@ describe('findBySlug', () => {
     const items = [makeProject({ slug: 'a' })]
 
     expect(findBySlug(items, 'nope')).toBeUndefined()
+  })
+})
+
+describe('getNextProject', () => {
+  it('returns the next project from projects', () => {
+    const items = [
+      makeProject({ slug: 'project A' }),
+      makeProject({ slug: 'project B' }),
+      makeProject({ slug: 'project C' }),
+    ]
+
+    expect(getNextProject(items, 'project A')?.title).toBe('project B')
+    // If the project is the last of the array, getNextProject returns the 1st indexed project
+    expect(getNextProject(items, 'project C')?.title).toBe('project A')
   })
 })

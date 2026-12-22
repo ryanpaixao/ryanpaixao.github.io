@@ -7,28 +7,44 @@
  */
 
 export type ProjectTag =
+  | 'API-testing'
   | 'Automation'
   | 'Data Processing'
+  | 'Express'
   | 'LLM'
   | 'Local Inference'
-  | 'Notion API'
+  | 'Notion SDK'
+  | 'Playwright'
   | 'Printify API'
   | 'Python'
   | 'React'
+  | 'Test-Automation'
   | 'TypeScript'
   | 'Vite'
   | 'Vue'
 
+export interface ProjectImg {
+  src: string
+  alt: string
+}
+
+export interface StackItem {
+  name: string
+  reason: string
+}
+
 export interface Project {
   slug: string // URL segment used as the route param. Lowercase, hyphenated
   title: string
-  summary: string // 1 sentenace for the card view
+  tagline: string // 1 sentenace for the card view
+  image: ProjectImg
   problem: string // Issues/struggles/annoyances
-  approach: string // interesting technical decisions
-  retrospective: string // What I would've done differently
+  approach: readonly string[] // interesting technical decisions
+  retrospective: readonly string[] // What I would've done differently
   tags: readonly ProjectTag[]
+  stack: StackItem[]
   repoUrl: string
-  liveUrl?: string
+  liveUrl: string | null
   date: string // 'YYYY-MM', sorts correctly as a string, no Date parsing needed
   featured: boolean
 }

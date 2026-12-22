@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
@@ -7,6 +7,10 @@ import { projects } from '@/data/projects'
 
 // restrict :slug to known projects so unknown slugs fall through to the not-found route
 const projectSlugPattern = projects.map((p) => p.slug).join('|')
+
+export const routes: RouteRecordRaw[] = [
+  { path: '/:pathMatch(.*)', name: 'page-not-found', component: PageNotFound },
+]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -30,6 +34,7 @@ const router = createRouter({
       path: `/projects/:slug(${projectSlugPattern})`,
       name: 'project',
       component: ProjectDetailView,
+      props: true, // route.params.slug -> the `slug` prop
     },
     {
       path: '/projects/:pathMatch(.*)*',

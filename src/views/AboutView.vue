@@ -85,14 +85,3 @@ const linkedInUrl = 'https://www.linkedin.com/in/ryanpaixao/'
     </article>
   </div>
 </template>
-
-
-
-
-
-
-
-
-
-
-ddffffadfadsfadgr
