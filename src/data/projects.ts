@@ -5,6 +5,7 @@ import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
 const defaultImg = new URL('../assets/images/default-img.png', import.meta.url).href
 const playwrightReport = new URL('../assets/images/playwright-report.png', import.meta.url).href
 const typeList = new URL('../assets/images/type-list.png', import.meta.url).href
+const qwenResults = new URL('.../assets/images/qwen-benchmark-results.png', import.meta.url).href
 
 // default coming soon text place holder
 const textPlaceholder = 'Work in progress...'
@@ -50,79 +51,6 @@ export const projects = [
     liveUrl: 'https://i-have-notions.netlify.app',
     date: '2025-07',
     featured: true,
-  },
-  {
-    slug: 'productivity-dashboard',
-    title: 'Productivity Dashboard',
-    tagline: 'A React dashboard for tracking daily work and mood, with visualization.',
-    image: {
-      src: defaultImg,
-      alt: 'Default image',
-    },
-    problem: textPlaceholder,
-    approach: [textPlaceholder],
-    retrospective: [textPlaceholder],
-    tags: ['React', 'Vite', 'TypeScript'],
-    stack: [{ name: 'React', reason: textPlaceholder }],
-    repoUrl: 'https://github.com/ryanpaixao/productivity-dashboard-frontend',
-    liveUrl: null,
-    date: '2025-05',
-    featured: false,
-  },
-  {
-    slug: 'local-deepseek',
-    title: 'Local DeepSeek',
-    tagline: 'Running DeepSeek models locally, with a thin interface loop.',
-    image: {
-      src: defaultImg,
-      alt: 'Default image',
-    },
-    problem: textPlaceholder,
-    approach: [textPlaceholder],
-    retrospective: [textPlaceholder],
-    tags: ['Python', 'LLM', 'Local Inference'],
-    stack: [{ name: 'Python', reason: textPlaceholder }],
-    repoUrl: 'https://github.com/ryanpaixao/local_deepseek',
-    liveUrl: null,
-    date: '2025-08',
-    featured: true,
-  },
-  {
-    slug: 'printify-integration',
-    title: 'Printify Integration',
-    tagline: 'Automating product listing for a print-on-demand storefront.',
-    image: {
-      src: defaultImg,
-      alt: 'Default image',
-    },
-    problem: textPlaceholder,
-    approach: [textPlaceholder],
-    retrospective: [textPlaceholder],
-    tags: ['Python', 'Printify API', 'Automation'],
-    stack: [{ name: 'Python', reason: textPlaceholder }],
-    repoUrl: 'https://github.com/ryanpaixao/printify-integration',
-    liveUrl: null,
-    date: '2026-06',
-    featured: false,
-  },
-  {
-    slug: 'excel-lent-extruder',
-    title: 'Excel-lent Extruder',
-    tagline:
-      'Pulls structured data out of messy spreadsheets and normalises it for downstream use.',
-    image: {
-      src: defaultImg,
-      alt: 'Default image',
-    },
-    problem: textPlaceholder,
-    approach: [textPlaceholder],
-    retrospective: [textPlaceholder],
-    tags: ['Python', 'Data Processing'],
-    stack: [{ name: 'Python', reason: textPlaceholder }],
-    repoUrl: 'https://github.com/ryanpaixao/excel-lent-extruder',
-    liveUrl: null,
-    date: '2026-06',
-    featured: false,
   },
   {
     slug: 'playwright-api-tests',
@@ -172,6 +100,111 @@ export const projects = [
     liveUrl: null,
     date: '2026-12',
     featured: true,
+  },
+  {
+    slug: 'local-llm-bench',
+    title: 'Local LLM Bench',
+    tagline:
+      'Running coding models on a 4 GB laptop GPU, with a test harness that checks the code they write.',
+    image: {
+      src: qwenResults,
+      alt: 'Qwen4-35B-A3B vs Qwen3.5-9B benchmark results',
+    },
+    problem:
+      'I wanted to learn how to run a language model on my own laptop, whose GPU has only 4 GB of memory, instead of through a hosted service. Once a model ran, the real question was whether its answers were any good, and I had no way to measure that.',
+    approach: [
+      'Version 1 used Hugging Face Transformers with 4-bit and 8-bit quantization and manual CPU offloading to fit DeepSeek Coder 6.7B onto the GPU.',
+      'Version 2 switched to llama.cpp running in a pinned CUDA container, with a profile for each model that sets its GPU/CPU split, sampling and thinking mode.',
+      'Built a pytest harness that gives each model 20 Python tasks, runs every answer in a locked-down container (no network, read-only, memory and time limits), and measures tokens per second.',
+      'Tested the harness itself: every task must accept a known-good solution and reject a stub, and the sandbox is checked against infinite loops, memory bombs and network access.',
+    ],
+    retrospective: [
+      'I spent version 1 forcing a training library onto a 4 GB GPU. Switching to llama.cpp, a tool built for this, made the 35B model run faster than version 1 ran a 6.7B one.',
+      "Version 1 could only tell me whether a model ran, not whether it was useful. Measuring correctness changed which model I'd pick: the fastest model solved fewer than half the tasks.",
+      'The best model for a small GPU was the biggest one. A 35B mixture-of-experts model uses only about 3B parameters per token, so with its experts in RAM it solved 56 of 60 attempts at twice the speed of a 9B model.',
+      "With only 20 tasks, close scores could be luck. Next I'd add more tasks, or tasks from a public benchmark.",
+    ],
+    tags: ['Python', 'LLM', 'Testing', 'AI'],
+    stack: [
+      {
+        name: 'llama.cpp',
+        reason:
+          'Built for running models on small hardware, with fine control over which layers go on the GPU.',
+      },
+      {
+        name: 'pytest',
+        reason:
+          'Turns each coding task into a test, so a wrong answer is a failing test with a reason.',
+      },
+      {
+        name: 'Podman',
+        reason:
+          'Runs the model server on the GPU and runs untrusted, model-written code in an isolated sandbox.',
+      },
+      {
+        name: 'Hugging Face Transformers',
+        reason: 'Version 1. It showed me why a training library is the wrong tool for a 4 GB GPU.',
+      },
+    ],
+    repoUrl: 'https://github.com/ryanpaixao/local-llm-bench',
+    liveUrl: null,
+    date: '2025-08',
+    featured: true,
+  },
+  {
+    slug: 'printify-integration',
+    title: 'Printify Integration',
+    tagline: 'Automating product listing for a print-on-demand storefront.',
+    image: {
+      src: defaultImg,
+      alt: 'Default image',
+    },
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
+    tags: ['Python', 'Printify API', 'Automation'],
+    stack: [{ name: 'Python', reason: textPlaceholder }],
+    repoUrl: 'https://github.com/ryanpaixao/printify-integration',
+    liveUrl: null,
+    date: '2026-06',
+    featured: false,
+  },
+  {
+    slug: 'productivity-dashboard',
+    title: 'Productivity Dashboard',
+    tagline: 'A React dashboard for tracking daily work and mood, with visualization.',
+    image: {
+      src: defaultImg,
+      alt: 'Default image',
+    },
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
+    tags: ['React', 'Vite', 'TypeScript'],
+    stack: [{ name: 'React', reason: textPlaceholder }],
+    repoUrl: 'https://github.com/ryanpaixao/productivity-dashboard-frontend',
+    liveUrl: null,
+    date: '2025-05',
+    featured: false,
+  },
+  {
+    slug: 'excel-lent-extruder',
+    title: 'Excel-lent Extruder',
+    tagline:
+      'Pulls structured data out of messy spreadsheets and normalises it for downstream use.',
+    image: {
+      src: defaultImg,
+      alt: 'Default image',
+    },
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
+    tags: ['Python', 'Data Processing'],
+    stack: [{ name: 'Python', reason: textPlaceholder }],
+    repoUrl: 'https://github.com/ryanpaixao/excel-lent-extruder',
+    liveUrl: null,
+    date: '2026-06',
+    featured: false,
   },
 ] as const satisfies readonly Project[]
 

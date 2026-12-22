@@ -7,6 +7,7 @@
  */
 
 export type ProjectTag =
+  | 'AI'
   | 'API-testing'
   | 'Automation'
   | 'Data Processing'
@@ -19,6 +20,7 @@ export type ProjectTag =
   | 'Python'
   | 'React'
   | 'Test-Automation'
+  | 'Testing'
   | 'TypeScript'
   | 'Vite'
   | 'Vue'
