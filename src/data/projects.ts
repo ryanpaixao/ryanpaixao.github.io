@@ -1,9 +1,13 @@
 import type { Project, ProjectTag } from '@/types/project'
 import { sortByDateDesc, collectTags } from '@/lib/projectsHelpers'
+
 // new URL() rather than an import so Node (Playwright) can load this module too
 const defaultImg = new URL('../assets/images/default-img.png', import.meta.url).href
 const playwrightReport = new URL('../assets/images/playwright-report.png', import.meta.url).href
 const typeList = new URL('../assets/images/type-list.png', import.meta.url).href
+
+// default coming soon text place holder
+const textPlaceholder = 'Work in progress...'
 
 export const projects = [
   {
@@ -55,11 +59,11 @@ export const projects = [
       src: defaultImg,
       alt: 'Default image',
     },
-    problem: 'TODO: Fill me in later!!',
-    approach: ['TODO: Fill me in later!!'],
-    retrospective: ['TODO: Fill me in later!!'],
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
     tags: ['React', 'Vite', 'TypeScript'],
-    stack: [{ name: 'React', reason: '...' }],
+    stack: [{ name: 'React', reason: textPlaceholder }],
     repoUrl: 'https://github.com/ryanpaixao/productivity-dashboard-frontend',
     liveUrl: null,
     date: '2025-05',
@@ -73,11 +77,11 @@ export const projects = [
       src: defaultImg,
       alt: 'Default image',
     },
-    problem: 'TODO: REPLACE ME',
-    approach: ['TODO: REPLACE ME'],
-    retrospective: ['TODO: REPLACE ME'],
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
     tags: ['Python', 'LLM', 'Local Inference'],
-    stack: [{ name: 'Python', reason: '...' }],
+    stack: [{ name: 'Python', reason: textPlaceholder }],
     repoUrl: 'https://github.com/ryanpaixao/local_deepseek',
     liveUrl: null,
     date: '2025-08',
@@ -91,11 +95,11 @@ export const projects = [
       src: defaultImg,
       alt: 'Default image',
     },
-    problem: 'TODO: Replace me',
-    approach: ['TODO: REPLACE ME'],
-    retrospective: ['TODO: REPLACE ME'],
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
     tags: ['Python', 'Printify API', 'Automation'],
-    stack: [{ name: 'Python', reason: '...' }],
+    stack: [{ name: 'Python', reason: textPlaceholder }],
     repoUrl: 'https://github.com/ryanpaixao/printify-integration',
     liveUrl: null,
     date: '2026-06',
@@ -110,11 +114,11 @@ export const projects = [
       src: defaultImg,
       alt: 'Default image',
     },
-    problem: 'TODO: REPLACE ME',
-    approach: ['TODO: REPLACE ME'],
-    retrospective: ['TODO: REPLACE ME'],
+    problem: textPlaceholder,
+    approach: [textPlaceholder],
+    retrospective: [textPlaceholder],
     tags: ['Python', 'Data Processing'],
-    stack: [{ name: 'Python', reason: '...' }],
+    stack: [{ name: 'Python', reason: textPlaceholder }],
     repoUrl: 'https://github.com/ryanpaixao/excel-lent-extruder',
     liveUrl: null,
     date: '2026-06',
